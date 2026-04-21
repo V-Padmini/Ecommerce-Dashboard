@@ -1,0 +1,242 @@
+[
+  {
+    "customerId": 1,
+    "name": "Rahul",
+    "city": "Delhi",
+    "region": "North",
+    "mobile": "9876543210",
+    "email": "rahul@gmail.com"
+  },
+  {
+    "customerId": 2,
+    "name": "Anita",
+    "city": "Chennai",
+    "region": "South",
+    "mobile": "9876543211",
+    "email": "anita@gmail.com"
+  },
+  {
+    "customerId": 3,
+    "name": "Kiran",
+    "city": "Mumbai",
+    "region": "West",
+    "mobile": "9876543212",
+    "email": "kiran@gmail.com"
+  },
+  {
+    "customerId": 4,
+    "name": "Priya",
+    "city": "Kolkata",
+    "region": "East",
+    "mobile": "9876543213",
+    "email": "priya@gmail.com"
+  },
+  {
+    "customerId": 5,
+    "name": "Ravi",
+    "city": "Delhi",
+    "region": "North",
+    "mobile": "9876543214",
+    "email": "ravi@gmail.com"
+  },
+  {
+    "customerId": 6,
+    "name": "Meena",
+    "city": "Bangalore",
+    "region": "South",
+    "mobile": "9876543215",
+    "email": "meena@gmail.com"
+  },
+  {
+    "customerId": 7,
+    "name": "Divya",
+    "city": "Mumbai",
+    "region": "West",
+    "mobile": "9876543216",
+    "email": "divya@gmail.com"
+  },
+  {
+    "customerId": 8,
+    "name": "Arjun",
+    "city": "Kolkata",
+    "region": "East",
+    "mobile": "9876543217",
+    "email": "arjun@gmail.com"
+  },
+  {
+    "customerId": 9,
+    "name": "Neha",
+    "city": "Delhi",
+    "region": "North",
+    "mobile": "9876543218",
+    "email": "neha@gmail.com"
+  },
+  {
+    "customerId": 10,
+    "name": "Vikas",
+    "city": "Hyderabad",
+    "region": "South",
+    "mobile": "9876543219",
+    "email": "vikas@gmail.com"
+  },
+  {
+    "customerId": 11,
+    "name": "Amit",
+    "city": "Pune",
+    "region": "West",
+    "mobile": "9876543220",
+    "email": "amit@gmail.com"
+  },
+  {
+    "customerId": 12,
+    "name": "Sneha",
+    "city": "Bhubaneswar",
+    "region": "East",
+    "mobile": "9876543221",
+    "email": "sneha@gmail.com"
+  },
+  {
+    "customerId": 13,
+    "name": "Rohit",
+    "city": "Delhi",
+    "region": "North",
+    "mobile": "9876543222",
+    "email": "rohit@gmail.com"
+  },
+  {
+    "customerId": 14,
+    "name": "Kavya",
+    "city": "Chennai",
+    "region": "South",
+    "mobile": "9876543223",
+    "email": "kavya@gmail.com"
+  },
+  {
+    "customerId": 15,
+    "name": "Manoj",
+    "city": "Mumbai",
+    "region": "West",
+    "mobile": "9876543224",
+    "email": "manoj@gmail.com"
+  },
+  {
+    "customerId": 16,
+    "name": "Pooja",
+    "city": "Kolkata",
+    "region": "East",
+    "mobile": "9876543225",
+    "email": "pooja@gmail.com"
+  },
+  {
+    "customerId": 17,
+    "name": "Ajay",
+    "city": "Delhi",
+    "region": "North",
+    "mobile": "9876543226",
+    "email": "ajay@gmail.com"
+  },
+  {
+    "customerId": 18,
+    "name": "Lakshmi",
+    "city": "Bangalore",
+    "region": "South",
+    "mobile": "9876543227",
+    "email": "lakshmi@gmail.com"
+  },
+  {
+    "customerId": 19,
+    "name": "Suresh",
+    "city": "Mumbai",
+    "region": "West",
+    "mobile": "9876543228",
+    "email": "suresh@gmail.com"
+  },
+  {
+    "customerId": 20,
+    "name": "Anjali",
+    "city": "Kolkata",
+    "region": "East",
+    "mobile": "9876543229",
+    "email": "anjali@gmail.com"
+  },
+  {
+    "customerId": 21,
+    "name": "Varun",
+    "city": "Delhi",
+    "region": "North",
+    "mobile": "9876543230",
+    "email": "varun@gmail.com"
+  },
+  {
+    "customerId": 22,
+    "name": "Deepa",
+    "city": "Chennai",
+    "region": "South",
+    "mobile": "9876543231",
+    "email": "deepa@gmail.com"
+  },
+  {
+    "customerId": 23,
+    "name": "Rakesh",
+    "city": "Mumbai",
+    "region": "West",
+    "mobile": "9876543232",
+    "email": "rakesh@gmail.com"
+  },
+  {
+    "customerId": 24,
+    "name": "Nisha",
+    "city": "Kolkata",
+    "region": "East",
+    "mobile": "9876543233",
+    "email": "nisha@gmail.com"
+  },
+  {
+    "customerId": 25,
+    "name": "Tarun",
+    "city": "Delhi",
+    "region": "North",
+    "mobile": "9876543234",
+    "email": "tarun@gmail.com"
+  },
+  {
+    "customerId": 26,
+    "name": "Keerthi",
+    "city": "Hyderabad",
+    "region": "South",
+    "mobile": "9876543235",
+    "email": "keerthi@gmail.com"
+  },
+  {
+    "customerId": 27,
+    "name": "Pradeep",
+    "city": "Pune",
+    "region": "West",
+    "mobile": "9876543236",
+    "email": "pradeep@gmail.com"
+  },
+  {
+    "customerId": 28,
+    "name": "Maya",
+    "city": "Kolkata",
+    "region": "East",
+    "mobile": "9876543237",
+    "email": "maya@gmail.com"
+  },
+  {
+    "customerId": 29,
+    "name": "Vijay",
+    "city": "Delhi",
+    "region": "North",
+    "mobile": "9876543238",
+    "email": "vijay@gmail.com"
+  },
+  {
+    "customerId": 30,
+    "name": "Swathi",
+    "city": "Bangalore",
+    "region": "South",
+    "mobile": "9876543239",
+    "email": "swathi@gmail.com"
+  }
+]

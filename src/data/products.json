@@ -1,0 +1,182 @@
+[
+    {
+        "productId": 1,
+        "name": "Laptop",
+        "category": "Electronics",
+        "price": 52000
+    },
+    {
+        "productId": 2,
+        "name": "Mobile",
+        "category": "Electronics",
+        "price": 24000
+    },
+    {
+        "productId": 3,
+        "name": "Running Shoes",
+        "category": "Sports",
+        "price": 4500
+    },
+    {
+        "productId": 4,
+        "name": "T-Shirt",
+        "category": "Fashion",
+        "price": 1200
+    },
+    {
+        "productId": 5,
+        "name": "Cooking Oil",
+        "category": "Groceries",
+        "price": 800
+    },
+    {
+        "productId": 6,
+        "name": "Sofa",
+        "category": "Home",
+        "price": 22000
+    },
+    {
+        "productId": 7,
+        "name": "Face Cream",
+        "category": "Beauty",
+        "price": 900
+    },
+    {
+        "productId": 8,
+        "name": "Football",
+        "category": "Sports",
+        "price": 1500
+    },
+    {
+        "productId": 9,
+        "name": "Novel Book",
+        "category": "Books",
+        "price": 500
+    },
+    {
+        "productId": 10,
+        "name": "Refrigerator",
+        "category": "Electronics",
+        "price": 38000
+    },
+    {
+        "productId": 11,
+        "name": "Headphones",
+        "category": "Electronics",
+        "price": 3000
+    },
+    {
+        "productId": 12,
+        "name": "Smart Watch",
+        "category": "Electronics",
+        "price": 7000
+    },
+    {
+        "productId": 13,
+        "name": "Backpack",
+        "category": "Fashion",
+        "price": 1800
+    },
+    {
+        "productId": 14,
+        "name": "Jeans",
+        "category": "Fashion",
+        "price": 2200
+    },
+    {
+        "productId": 15,
+        "name": "Rice Bag",
+        "category": "Groceries",
+        "price": 1500
+    },
+    {
+        "productId": 16,
+        "name": "Dining Table",
+        "category": "Home",
+        "price": 25000
+    },
+    {
+        "productId": 17,
+        "name": "Lipstick",
+        "category": "Beauty",
+        "price": 700
+    },
+    {
+        "productId": 18,
+        "name": "Cricket Bat",
+        "category": "Sports",
+        "price": 3500
+    },
+    {
+        "productId": 19,
+        "name": "Notebook",
+        "category": "Books",
+        "price": 200
+    },
+    {
+        "productId": 20,
+        "name": "Microwave",
+        "category": "Electronics",
+        "price": 15000
+    },
+    {
+        "productId": 21,
+        "name": "Keyboard",
+        "category": "Electronics",
+        "price": 1200
+    },
+    {
+        "productId": 22,
+        "name": "Mouse",
+        "category": "Electronics",
+        "price": 800
+    },
+    {
+        "productId": 23,
+        "name": "Jacket",
+        "category": "Fashion",
+        "price": 3500
+    },
+    {
+        "productId": 24,
+        "name": "Sugar",
+        "category": "Groceries",
+        "price": 600
+    },
+    {
+        "productId": 25,
+        "name": "Bed",
+        "category": "Home",
+        "price": 30000
+    },
+    {
+        "productId": 26,
+        "name": "Perfume",
+        "category": "Beauty",
+        "price": 2500
+    },
+    {
+        "productId": 27,
+        "name": "Tennis Racket",
+        "category": "Sports",
+        "price": 4000
+    },
+    {
+        "productId": 28,
+        "name": "Story Book",
+        "category": "Books",
+        "price": 350
+    },
+    {
+        "productId": 29,
+        "name": "Air Conditioner",
+        "category": "Electronics",
+        "price": 45000
+    },
+    {
+        "productId": 30,
+        "name": "Tablet",
+        "category": "Electronics",
+        "price": 28000
+    }
+]
