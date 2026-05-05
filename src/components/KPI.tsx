@@ -1,4 +1,5 @@
 import type { MergedData } from "../types";
+import { useState, useEffect } from "react";
 
 interface Props {
   data: MergedData[];
@@ -6,16 +7,50 @@ interface Props {
 
 function KPI({ data }: Props) {
 
-  const calculateRevenue = (): number => {
-    return data.reduce((sum, item) => sum + item.price, 0);
-  };
+  const [revenue, setRevenue] = useState<number>(0);
+  const [orders, setOrders] = useState<number>(0);
+  const [error, setError] = useState<string | null>(null);
 
-  const calculateOrders = (): number => {
-    return data.length;
-  };
+  useEffect(() => {
+    try {
+      if (!data || data.length === 0) {
+        setRevenue(0);
+        setOrders(0);
+        return;
+      }
 
-  const revenue = calculateRevenue();
-  const orders = calculateOrders();
+      const totalRevenue = data.reduce((sum, item) => {
+        if (typeof item.price !== "number") {
+          console.warn("Invalid price detected:", item);
+          return sum; // skip bad record
+        }
+        return sum + item.price;
+      }, 0);
+
+      setRevenue(totalRevenue);
+      setOrders(data.length);
+      setError(null);
+
+    } catch (err: unknown) {
+      console.error("KPI Error:", err);
+
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError("Failed to calculate KPIs");
+      }
+    }
+  }, [data]);
+
+  // ✅ ERROR UI
+  if (error) {
+    return (
+      <div className="error">
+        <h3>KPI Error</h3>
+        <p>{error}</p>
+      </div>
+    );
+  }
 
   return (
     <div className="kpi-container">

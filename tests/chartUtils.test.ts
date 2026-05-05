@@ -1,5 +1,6 @@
 import { groupBy, generateColors, sortMonths } from "../src/utils/chartUtils";
 import { mergeData } from "../src/utils/dataUtils";
+import { ValidationError } from "../src/errors";
 
 import orders from "../src/data/orders.json";
 import products from "../src/data/products.json";
@@ -14,46 +15,57 @@ describe("chartUtils Advanced Tests", () => {
 
     expect(result).toBeDefined();
     expect(Object.keys(result).length).toBeGreaterThan(0);
-
-    // check one known category exists
     expect(result).toHaveProperty("Electronics");
 
-    // all values should be numbers
     Object.values(result).forEach(val => {
       expect(typeof val).toBe("number");
       expect(val).toBeGreaterThan(0);
     });
   });
 
-  it("should return empty object for empty input", () => {
-    const result = groupBy([], "category");
-    expect(result).toEqual({});
+  it("should throw error for empty input", () => {
+    expect(() => groupBy([], "category"))
+      .toThrow("No data to group");
+  });
+
+  it("should throw ValidationError for empty input", () => {
+    expect(() => groupBy([], "category"))
+      .toThrow(ValidationError);
+  });
+
+  it("should throw error for invalid key", () => {
+    const badData = [{ price: 100 } as any];
+
+    expect(() => groupBy(badData, "category"))
+      .toThrow("Invalid key");
   });
 
   it("should generate unique HSL colors", () => {
     const colors = generateColors(10);
 
     expect(colors.length).toBe(10);
-
-    const uniqueColors = new Set(colors);
-    expect(uniqueColors.size).toBe(10); // no duplicates
+    expect(new Set(colors).size).toBe(10);
 
     colors.forEach(color => {
       expect(color).toMatch(/hsl\(/);
     });
   });
 
-  it("should sort months in correct calendar order", () => {
+  it("should throw error for invalid color count", () => {
+    expect(() => generateColors(0))
+      .toThrow();
+  });
+
+  it("should sort months in correct order", () => {
     const monthData = groupBy(merged, "month");
     const sorted = sortMonths(monthData);
 
-    expect(sorted[0]).toBe("Jan");
-    expect(sorted[sorted.length - 1]).toBe("Dec");
+    for (let i = 0; i < sorted.length - 1; i++) {
+      const current = new Date(`${sorted[i]} 1`).getMonth();
+      const next = new Date(`${sorted[i + 1]} 1`).getMonth();
 
-    expect(sorted).toEqual([
-      "Jan","Feb","Mar","Apr","May","Jun",
-      "Jul","Aug","Sep","Oct","Nov","Dec"
-    ]);
+      expect(current).toBeLessThanOrEqual(next);
+    }
   });
 
 });

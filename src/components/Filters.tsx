@@ -16,19 +16,57 @@ function Filters({ data, applyFilters }: Props) {
     month: "All"
   });
 
+  const [error, setError] = useState<string | null>(null);
+
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setFilters({
-      ...filters,
+    setFilters(prev => ({
+      ...prev,
       [e.target.name]: e.target.value
-    });
+    }));
   };
 
+  // ✅ SAFE UNIQUE VALUES
   const unique = (key: keyof MergedData): string[] => {
-    return getUniqueValues(data, key);
+    try {
+      return getUniqueValues(data, key);
+    } catch (err: unknown) {
+      console.error("Filter Unique Error:", err);
+
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError("Failed to load filter options");
+      }
+
+      return ["All"]; // fallback
+    }
+  };
+
+  // ✅ SAFE APPLY FILTERS
+  const handleApply = () => {
+    try {
+      applyFilters(filters);
+      setError(null);
+    } catch (err: unknown) {
+      console.error("Apply Filter Error:", err);
+
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError("Filter failed");
+      }
+    }
   };
 
   return (
     <div className="filters">
+
+      {/* ERROR UI */}
+      {error && (
+        <div className="error">
+          <p>{error}</p>
+        </div>
+      )}
 
       <select name="category" onChange={handleChange}>
         {unique("category").map(v => (
@@ -54,7 +92,7 @@ function Filters({ data, applyFilters }: Props) {
         ))}
       </select>
 
-      <button onClick={() => applyFilters(filters)}>
+      <button onClick={handleApply}>
         Apply Filters
       </button>
 

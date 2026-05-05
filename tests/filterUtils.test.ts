@@ -1,5 +1,6 @@
 import { applyFilters, getUniqueValues } from "../src/utils/filterUtils";
 import { mergeData } from "../src/utils/dataUtils";
+import { ValidationError } from "../src/errors";
 
 import orders from "../src/data/orders.json";
 import products from "../src/data/products.json";
@@ -28,6 +29,8 @@ describe("filterUtils Advanced Tests", () => {
       month: "All"
     });
 
+    expect(result.length).toBeGreaterThan(0);
+
     result.forEach(item => {
       expect(item.category).toBe("Electronics");
     });
@@ -40,6 +43,8 @@ describe("filterUtils Advanced Tests", () => {
       paymentMethod: "UPI",
       month: "Jan"
     });
+
+    expect(result.length).toBeGreaterThanOrEqual(0);
 
     result.forEach(item => {
       expect(item.category).toBe("Electronics");
@@ -67,6 +72,48 @@ describe("filterUtils Advanced Tests", () => {
 
     const unique = new Set(values);
     expect(unique.size).toBe(values.length);
+  });
+
+  // 🔥 NEW TESTS (IMPORTANT)
+
+  it("should throw error when data is undefined", () => {
+    expect(() =>
+      applyFilters(null as any, {
+        category: "All",
+        region: "All",
+        paymentMethod: "All",
+        month: "All"
+      })
+    ).toThrow("Data is undefined");
+  });
+
+  it("should throw error when filters are undefined", () => {
+    expect(() =>
+      applyFilters(merged, null as any)
+    ).toThrow("Filters are undefined");
+  });
+
+  it("should handle empty data gracefully", () => {
+    const result = applyFilters([], {
+      category: "All",
+      region: "All",
+      paymentMethod: "All",
+      month: "All"
+    });
+
+    expect(result).toEqual([]);
+  });
+
+  it("should return ['All'] for empty unique values", () => {
+    const values = getUniqueValues([], "category");
+
+    expect(values).toEqual(["All"]);
+  });
+
+  it("should throw ValidationError for undefined data in getUniqueValues", () => {
+    expect(() =>
+      getUniqueValues(null as any, "category")
+    ).toThrow(ValidationError);
   });
 
 });

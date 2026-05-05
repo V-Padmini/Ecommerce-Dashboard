@@ -2,9 +2,9 @@ import Dashboard from "./components/Dashboard";
 
 function App() {
   return (
-    <div>
+    <main className="app-container">
       <Dashboard />
-    </div>
+    </main>
   );
 }
 

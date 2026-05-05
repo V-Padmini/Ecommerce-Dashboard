@@ -1,4 +1,6 @@
 import type { MergedData } from "../types";
+import { ValidationError } from "../errors";
+import { handleError } from "./errorUtils";
 
 type GroupedData = Record<string, number>;
 
@@ -13,32 +15,77 @@ const addValue = (obj: GroupedData, key: string, value: number) => {
   obj[key] += value;
 };
 
-const getMonthIndex = (m: string): number =>
-  new Date(`${m} 1`).getMonth();
+const getMonthIndex = (m: string): number => {
+  const index = new Date(`${m} 1`).getMonth();
+
+  if (isNaN(index)) {
+    throw new ValidationError(`Invalid month: ${m}`);
+  }
+
+  return index;
+};
 
 export const groupBy = (
   data: MergedData[],
   key: keyof MergedData
 ): GroupedData => {
+  try {
+    if (!data) {
+      throw new ValidationError("Data is undefined");
+    }
 
-  if (isEmpty(data)) return {};
+    if (isEmpty(data)) {
+      throw new ValidationError("No data to group");
+    }
 
-  return data.reduce((acc, item) => {
-    addValue(acc, String(item[key]), item.price);
-    return acc;
-  }, {} as GroupedData);
+    return data.reduce((acc, item) => {
+      const value = item[key];
+
+      if (!value) {
+        throw new ValidationError(`Invalid key: ${String(key)}`);
+      }
+
+      if (typeof item.price !== "number") {
+        throw new ValidationError("Invalid price value");
+      }
+
+      addValue(acc, String(value), item.price);
+      return acc;
+    }, {} as GroupedData);
+
+  } catch (err) {
+    throw handleError(err);
+  }
 };
 
 export const generateColors = (count: number): string[] => {
-  const generateHue = (i: number) => (i * 360) / count;
+  try {
+    if (count <= 0) {
+      throw new ValidationError("Color count must be greater than 0");
+    }
 
-  return Array.from({ length: count }, (_, i) =>
-    `hsl(${generateHue(i)},70%,60%)`
-  );
+    const generateHue = (i: number) => (i * 360) / count;
+
+    return Array.from({ length: count }, (_, i) =>
+      `hsl(${generateHue(i)},70%,60%)`
+    );
+
+  } catch (err) {
+    throw handleError(err);
+  }
 };
 
 export const sortMonths = (monthData: GroupedData): string[] => {
-  return Object.keys(monthData).sort(
-    (a, b) => getMonthIndex(a) - getMonthIndex(b)
-  );
+  try {
+    if (!monthData || Object.keys(monthData).length === 0) {
+      throw new ValidationError("No month data available");
+    }
+
+    return Object.keys(monthData).sort(
+      (a, b) => getMonthIndex(a) - getMonthIndex(b)
+    );
+
+  } catch (err) {
+    throw handleError(err);
+  }
 };
